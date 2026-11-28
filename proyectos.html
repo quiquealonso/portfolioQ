@@ -137,53 +137,82 @@
           </div>
           <div class="case-info">
             <p class="mono case-num" data-reveal="up">
-              01 — Web · Angular + Spring Boot
+              01 — Web y app instalable · Angular + Spring Boot
             </p>
             <h2 id="p1" class="case-title" data-reveal="chars">PanGestión</h2>
             <p data-reveal="up">
-              Plataforma de pedidos y gestión para panaderías, bares y
-              restaurantes. Cada negocio tiene su propio panel, y sus clientes
-              piden desde una web pública pensada para el móvil y para
-              cualquier edad: un asistente de cinco pasos con botones grandes
-              que termina con el número de pedido. En el obrador, la tabla de
-              producción del día se actualiza sola.
+              El día a día de panaderías, obradores, bares y restaurantes en una
+              sola app, en lugar de la libreta de encargos, el WhatsApp y las
+              comandas en papel. Los clientes piden desde el móvil, el obrador
+              sabe cuánto hacer y para qué hora, el camarero trabaja con el
+              plano de mesas, la cocina recibe cada comanda al instante y el
+              repartidor ve qué llevar y adónde. Está publicada y se instala en
+              el móvil sin pasar por ninguna tienda.
             </p>
             <dl class="facts" data-reveal="stagger">
               <div>
-                <dt>Panel</dt>
+                <dt>Clientes</dt>
                 <dd>
-                  Pedidos por día y estado, producción por franja horaria,
-                  catálogo con alérgenos, clientes y usuarios con roles
+                  Web de pedidos propia, con franjas de recogida con aforo o
+                  entrega a domicilio
                 </dd>
               </div>
               <div>
-                <dt>Web pública</dt>
+                <dt>Negocio</dt>
                 <dd>
-                  Negocio, productos, quitar ingredientes, datos y hora de
-                  recogida, sin necesidad de cuenta
+                  Producción del día, plano de la sala, cocina y barra en
+                  directo, cobro, reparto e informes de ventas
                 </dd>
               </div>
               <div>
                 <dt>Backend</dt>
                 <dd>
-                  Java 21, Spring Boot 4, Spring Data JPA con Hibernate y Spring
-                  Security con JWT
+                  Java 21, Spring Boot 4, Spring Security con JWT y Server-Sent
+                  Events para el tiempo real
                 </dd>
               </div>
               <div>
-                <dt>Datos</dt>
-                <dd>H2 en desarrollo o PostgreSQL con Docker Compose</dd>
+                <dt>Despliegue</dt>
+                <dd>
+                  PostgreSQL en Google Cloud con Docker y Caddy, y despliegue
+                  automático con GitHub Actions
+                </dd>
+              </div>
+              <div>
+                <dt>Seguridad</dt>
+                <dd>
+                  Datos personales cifrados con AES-256, BCrypt, HTTPS y límite
+                  de intentos de login
+                </dd>
               </div>
             </dl>
             <div class="links" data-reveal="up">
               <a
                 class="btn btn--solid"
+                href="https://quiquealonso.github.io/PanGestion/app/"
+                target="_blank"
+                rel="noreferrer"
+                data-magnetic
+                data-cursor="Usar"
+                ><span>Abrir la app</span><i aria-hidden="true">↗</i></a
+              >
+              <a
+                class="btn btn--ghost"
+                href="https://quiquealonso.github.io/PanGestion/"
+                target="_blank"
+                rel="noreferrer"
+                data-magnetic
+                data-cursor="Ver"
+                ><span>Web del producto</span><i aria-hidden="true">↗</i></a
+              >
+              <a
+                class="btn btn--ghost"
                 href="https://github.com/quiquealonso/PanGestion"
                 target="_blank"
                 rel="noreferrer"
                 data-magnetic
                 data-cursor="Abrir"
-                ><span>Ver repositorio</span><i aria-hidden="true">↗</i></a
+                ><span>Repositorio</span><i aria-hidden="true">↗</i></a
               >
             </div>
           </div>
@@ -286,12 +315,30 @@
             <div class="links" data-reveal="up">
               <a
                 class="btn btn--solid"
+                href="https://quiquealonso.github.io/finanzas/app/"
+                target="_blank"
+                rel="noreferrer"
+                data-magnetic
+                data-cursor="Usar"
+                ><span>Abrir la app</span><i aria-hidden="true">↗</i></a
+              >
+              <a
+                class="btn btn--ghost"
                 href="https://quiquealonso.github.io/finanzas/"
                 target="_blank"
                 rel="noreferrer"
                 data-magnetic
                 data-cursor="Probar"
                 ><span>Demo guiada</span><i aria-hidden="true">↗</i></a
+              >
+              <a
+                class="btn btn--ghost"
+                href="https://github.com/quiquealonso/finanzas/tree/main/docs"
+                target="_blank"
+                rel="noreferrer"
+                data-magnetic
+                data-cursor="Leer"
+                ><span>Documentación</span><i aria-hidden="true">↗</i></a
               >
               <a
                 class="btn btn--ghost"
