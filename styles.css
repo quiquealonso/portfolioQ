@@ -3439,6 +3439,38 @@ svg {
   justify-self: end;
 }
 
+.lang-toggle {
+  display: grid;
+  width: 2.6rem;
+  height: 2.6rem;
+  padding: 0;
+  place-items: center;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  color: var(--ink);
+  background: var(--glass-strong);
+  backdrop-filter: blur(16px);
+  font: 700 0.72rem/1 var(--mono);
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  transition:
+    background-color 0.35s ease,
+    color 0.35s ease,
+    border-color 0.35s ease;
+}
+
+.lang-toggle:hover,
+.lang-toggle:focus-visible {
+  border-color: var(--hover-bg);
+  color: var(--hover-fg);
+  background: var(--hover-bg);
+}
+
+/* En inglés, el texto no se ve hasta que está traducido */
+html.i18n-wait body {
+  opacity: 0;
+}
+
 .theme-toggle {
   display: grid;
   width: 2.6rem;

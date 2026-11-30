@@ -6,6 +6,8 @@
     ...scope.querySelectorAll(selector),
   ];
   const $1 = (selector, scope = document) => scope.querySelector(selector);
+  // Traducción de los textos que se crean desde aquí (ver js/i18n.js).
+  const t = (text) => (window.I18N ? window.I18N.t(text) : text);
   const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
   const reduceMotion = window.matchMedia(
     "(prefers-reduced-motion: reduce)",
@@ -39,7 +41,7 @@
     button.addEventListener("click", async () => {
       try {
         await navigator.clipboard.writeText(button.dataset.copy);
-        label.textContent = "¡Copiado!";
+        label.textContent = t("¡Copiado!");
       } catch (error) {
         label.textContent = button.dataset.copy;
       }
@@ -90,7 +92,7 @@
       button.setAttribute("aria-pressed", String(light));
       button.setAttribute(
         "aria-label",
-        light ? "Activar modo oscuro" : "Activar modo claro",
+        t(light ? "Activar modo oscuro" : "Activar modo claro"),
       );
     });
     if (themeMeta) themeMeta.content = light ? "#eef8f4" : "#031314";
@@ -155,16 +157,16 @@
   /* ---------- Telón: pantalla de carga y transición entre páginas ---------- */
 
   const pageNames = {
-    inicio: "Inicio",
-    proyectos: "Proyectos",
-    cv: "Currículum",
+    inicio: t("Inicio"),
+    proyectos: t("Proyectos"),
+    cv: t("Currículum"),
   };
   const samePath = (a, b) =>
     a.replace(/index\.html$/, "") === b.replace(/index\.html$/, "");
   const pageFor = (pathname) => {
-    if (pathname.endsWith("proyectos.html")) return "Proyectos";
-    if (pathname.endsWith("cv.html")) return "Currículum";
-    return "Inicio";
+    if (pathname.endsWith("proyectos.html")) return pageNames.proyectos;
+    if (pathname.endsWith("cv.html")) return pageNames.cv;
+    return pageNames.inicio;
   };
 
   const curtain = document.createElement("div");
@@ -368,6 +370,52 @@
         0.45,
       );
   });
+
+  // Cambio de idioma: el telón cubre la página, se guarda el idioma y se
+  // recarga ya traducida (los títulos están partidos en letras por SplitText).
+  if (window.I18N) {
+    window.I18N.onToggle = (next, event) => {
+      if (busy) return;
+      busy = true;
+      const label = next === "en" ? "English" : "Español";
+      try {
+        localStorage.setItem("qa-lang", next);
+        sessionStorage.setItem("ea-nav", String(Date.now()));
+        sessionStorage.setItem("ea-label", label);
+      } catch (error) {
+        // Sin almacenamiento no se puede recargar traducida: se traduce en el sitio.
+        window.I18N.set(next);
+        busy = false;
+        return;
+      }
+      const x = `${((event.clientX || window.innerWidth / 2) / window.innerWidth) * 100}%`;
+      const y = `${((event.clientY || window.innerHeight / 2) / window.innerHeight) * 100}%`;
+      curtainLabel.textContent = label;
+      const chars = splitChars(curtainLabel);
+      gsap
+        .timeline({
+          onComplete: () => {
+            const url = new URL(location.href);
+            url.searchParams.delete("lang");
+            location.replace(url.href);
+          },
+        })
+        .fromTo(
+          curtain,
+          { clipPath: `circle(0% at ${x} ${y})` },
+          {
+            clipPath: `circle(150% at ${x} ${y})`,
+            duration: 0.85,
+            ease: "expo.inOut",
+          },
+        )
+        .from(
+          chars,
+          { yPercent: 110, duration: 0.5, stagger: 0.03, ease: "expo.out" },
+          0.45,
+        );
+    };
+  }
 
   window.addEventListener("pageshow", (event) => {
     if (event.persisted) {
@@ -712,7 +760,7 @@
             window.Byte.wave(peek);
             window.Byte.say(
               peek,
-              "¡Hola! Soy Enriquito, el ayudante de Enrique.",
+              t("¡Hola! Soy Enriquito, el ayudante de Enrique."),
             );
           },
           null,

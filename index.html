@@ -29,6 +29,17 @@
             : "dark";
         }
         d.setAttribute("data-theme", t);
+        // En inglés el texto se esconde hasta que se traduce (máx. 1,5 s).
+        try {
+          var q = new URLSearchParams(location.search).get("lang");
+          if (q === "en" || (q !== "es" && localStorage.getItem("qa-lang") === "en")) {
+            d.lang = "en";
+            d.classList.add("i18n-wait");
+            setTimeout(function () {
+              d.classList.remove("i18n-wait");
+            }, 1500);
+          }
+        } catch (e) {}
         try {
           if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
           var s = sessionStorage;
@@ -62,6 +73,16 @@
           <a class="roll" href="cv.html"><span data-text="CV">CV</span></a>
         </div>
         <div class="nav-end">
+          <button
+            type="button"
+            class="lang-toggle"
+            data-lang-toggle
+            data-magnetic
+            aria-label="Switch to English"
+            lang="en"
+          >
+            <span data-lang-label>EN</span>
+          </button>
           <button
             type="button"
             class="theme-toggle"
@@ -1065,6 +1086,8 @@
     <script src="vendor/gsap.min.js" defer></script>
     <script src="vendor/ScrollTrigger.min.js" defer></script>
     <script src="vendor/SplitText.min.js" defer></script>
+    <script src="js/i18n-en.js" defer></script>
+    <script src="js/i18n.js" defer></script>
     <script src="js/byte.js" defer></script>
     <script src="js/main.js" defer></script>
     <script src="js/bg.js" defer></script>
