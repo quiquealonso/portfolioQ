@@ -6,6 +6,8 @@
     "(prefers-reduced-motion: reduce)",
   ).matches;
   let uid = 0;
+  // Textos traducidos si la página está en inglés (ver js/i18n.js).
+  const tr = (text) => (window.I18N ? window.I18N.t(text) : text);
 
   const art = (id) => `
   <defs>
@@ -83,7 +85,9 @@
     } else {
       el.innerHTML =
         '<p class="byte-bubble" role="status" aria-live="polite"></p>' +
-        '<button type="button" class="byte-hit" aria-label="Saludar a Enriquito, la mascota">' +
+        '<button type="button" class="byte-hit" aria-label="' +
+        tr("Saludar a Enriquito, la mascota") +
+        '">' +
         svg +
         "</button>";
     }
@@ -99,7 +103,7 @@
 
     const hit = el.querySelector(".byte-hit");
     if (hit) {
-      const lines = (el.dataset.say || "¡Hola! Soy Enriquito.").split("|");
+      const lines = (el.dataset.say || tr("¡Hola! Soy Enriquito.")).split("|");
       let i = 0;
       hit.addEventListener("click", () => {
         wave(el);
