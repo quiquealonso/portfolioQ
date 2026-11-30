@@ -67,6 +67,15 @@
           break;
         }
       }
+      // Con campos de formulario dentro no se reescribe el HTML (se perderían los
+      // valores y los eventos): se traduce cada trozo de texto por separado.
+      if (own && el.querySelector("input, select, textarea")) {
+        for (var t2 = el.firstChild; t2; t2 = t2.nextSibling) {
+          if (t2.nodeType === 3 && hasWords(t2.nodeValue)) list.push({ node: t2, es: t2.nodeValue });
+        }
+        for (var k = el.firstElementChild; k; k = k.nextElementSibling) visit(k);
+        return;
+      }
       if (own) {
         var html = norm(el.innerHTML);
         if (hasWords(html)) list.push({ el: el, es: el.innerHTML, key: html });
@@ -101,6 +110,7 @@
       var key = u.key || norm(u.es);
       var value = next === "en" && dict[key] != null ? dict[key] : u.es;
       if (u.title) doc.title = value;
+      else if (u.node) u.node.nodeValue = value === u.es ? u.es : " " + value + " ";
       else if (u.attr) u.el.setAttribute(u.attr, value);
       else if (u.el.innerHTML !== value) u.el.innerHTML = value;
     });
